@@ -8,20 +8,19 @@ metadata:
     tier: db
     component: mongodb
 spec:
+  serviceName: mongodb-headless
+  replicas: 3
   selector:
     matchLabels:
       project: roboshop
       tier: db
       component: mongodb
-    ServiceName: "mongodb-headless"  
-    replicas: 3 # by default is 1
-    # pod definition
   template:
     metadata:
       labels:
-      project: roboshop
-      tier: db
-      component: mongodb
+        project: roboshop
+        tier: db
+        component: mongodb
     spec:
       containers:
       - name: mongodb
@@ -33,13 +32,13 @@ spec:
   - metadata:
       name: mongodb
     spec:
-      accessModes: [ "ReadWriteOnce" ]
-      storageClassName: "roboshop-ebs"
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: roboshop-ebs
       resources:
         requests:
           storage: 1Gi
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
@@ -55,7 +54,7 @@ spec:
     tier: db
     component: mongodb
   ports:
-    - protocol: TCP
-      port: 27017
-      targetPort: 27017
+  - protocol: TCP
+    port: 27017
+    targetPort: 27017
  
